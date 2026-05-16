@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahant Master Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090d16;
+  --sidebar: #0f1626;
+  --panel: #141d31;
+  --text: #f4f7fb;
+  --muted: #94a3b8;
+  --primary: #5eead4;
+  --active-bg: rgba(94, 234, 212, 0.1);
+  --line: rgba(255, 255, 255, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR STYLING */
+.sidebar {
+  width: 280px;
+  background-color: var(--sidebar);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.brand-logo {
+  font-size: 24px;
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  padding: 8px;
+  border-radius: 12px;
+  line-height: 1;
+}
+.brand h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.5px; }
+.brand p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.menu-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.nav-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.nav-links button {
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 14px 15px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+.nav-links button:hover {
+  color: var(--text);
+  background-color: rgba(255,255,255,0.02);
+}
+.nav-links button.active {
+  color: var(--primary);
+  background-color: var(--active-bg);
+  border-color: rgba(94, 234, 212, 0.2);
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+.top-header {
+  padding: 18px 30px;
+  background-color: var(--sidebar);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-header h1 { font-size: 18px; font-weight: 600; }
+.status-bar { font-size: 13px; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+/* IFRAME CONTAINER */
+.iframe-container {
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #0d1527;
+}
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 15px; }
+  .nav-links { flex-direction: row; overflow-x: auto; padding-bottom: 5px; gap: 5px; }
+  .nav-links button { white-space: nowrap; padding: 10px 14px; font-size: 13px; }
+  .brand { display: none; }
+}
+</style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">⚡</div>
+      <div>
+        <h2>Control Center</h2>
+        <p>Mahant Software Suite v1.0</p>
+      </div>
+    </div>
+    
+    <span class="menu-label">તમારી એપ્લિકેશન્સ</span>
+    <ul class="nav-links">
+      <li><button class="active" data-src="bookstall-ultimate-v31-record-room (1).html">📚 Bookstall Pro</button></li>
+      <li><button data-src="ATTENDENCE.HTML">📝 Attendance System</button></li>
+      <li><button data-src="D BILL.HTML">🧾 Mahant Invoice (Bill)</button></li>
+      <li><button data-src="CURIUAR.HTML">🚚 Courier Print Format</button></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="top-header">
+      <h1 id="currentAppTitle">Bookstall Pro</h1>
+      <div class="status-bar"><span style="color: #34d399;">●</span> System Connected</div>
+    </div>
+    
+    <div class="iframe-container">
+      <iframe id="mainFrame" src="bookstall-ultimate-v31-record-room (1).html"></iframe>
+    </div>
+  </div>
+
+<script>
+const buttons = document.querySelectorAll('.nav-links button');
+const iframe = document.getElementById('mainFrame');
+const appTitle = document.getElementById('currentAppTitle');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Active class સ્વિચ કરવા માટે
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    // નવું સોફ્ટવેર ફ્રેમમાં લોડ કરવા માટે
+    const targetSrc = btn.dataset.src;
+    iframe.src = targetSrc;
+    
+    // હેડરનું ટાઈટલ અપડેટ કરવા માટે (ઇમોજી વગર)
+    appTitle.textContent = btn.textContent.substring(3); 
+  });
+});
+</script>
+</body>
+</html>
